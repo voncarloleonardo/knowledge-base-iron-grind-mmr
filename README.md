@@ -7,6 +7,8 @@ A knowledge base for **me and my AI agents**: the things worth knowing about thi
 - **Point to code, don't copy it.** Code is the source of truth; copied values go stale. Link to the file that holds a value instead of restating it.
 - **Read on a trigger, never all at once.** Agents only auto-load the short pointer ([AGENTS.md](/AGENTS.md)); it tells them when to come read one entry.
 
+**Start here:** [the app overview](/products/iron-grind-mmr.md), then [the system overview](/architecture/system-overview.md) and [the backlog](/planning/BACKLOG.md).
+
 ## Structure
 
 ```
@@ -37,7 +39,7 @@ type: architecture        # REQUIRED. architecture | gotcha | decision | product
 title: Short title                                    # recommended
 description: one-liner used to decide if this entry is relevant   # recommended
 audience: engineering     # engineering | product
-related: []               # bundle-relative paths, e.g. /architecture/app-overview.md
+related: []               # bundle-relative paths, e.g. /architecture/system-overview.md
 ---
 Body in markdown. State the fact, then "Why" and "How to apply" where useful.
 ```
@@ -50,9 +52,10 @@ Body in markdown. State the fact, then "Why" and "How to apply" where useful.
 
 ## Contributing
 
-- **Never put secrets here** (passwords, API keys, tokens). Write where the secret lives, e.g. "stored in n8n credentials", never its value. Enforced by [scripts/check-secrets.sh](/scripts/check-secrets.sh), which runs on every Claude edit (and on every commit, once the git hook is set up).
+- **Never put secrets here** (passwords, API keys, tokens). Write where the secret lives, e.g. "stored in n8n credentials", never its value. Enforced by [scripts/check-secrets.sh](/scripts/check-secrets.sh), which runs on every Claude edit made from the Gym-Workout-App folder (the hook lives in its `.claude/settings.json`) and on every commit, once the git hook is set up.
 - **After cloning the repo, turn on the commit check once:** `git config core.hooksPath .githooks` (run in this folder).
-- Edit markdown, commit straight to `main`. Update the entry as part of the change it describes.
+- **Work on a branch per topic** (e.g. `feature/initial-decisions`), never directly on `main`. Update the entry as part of the change it describes.
+- **Only I commit, push and merge.** AI agents edit files and stop; they never run `git commit`, `git push` or `git merge`.
 - **The 30-minute rule:** if figuring something out cost more than half an hour, write one entry before moving on.
 - **Add a line to [index.md](/index.md)** for every new entry.
 - **Delete what nobody reads.** An entry not consulted in a few months goes.
