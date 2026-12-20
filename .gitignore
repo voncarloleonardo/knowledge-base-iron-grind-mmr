@@ -1,0 +1,20 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Build artifacts (none expected, but safe)
+node_modules/
+__pycache__/
+
+# Secrets: never commit passwords or API keys
+.env
+.env.*
+*.key
+credentials*.json

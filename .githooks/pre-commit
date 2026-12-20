@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs before every commit: blocks it if a staged file looks like it holds a secret.
+# Enabled with: git config core.hooksPath .githooks
+files=()
+while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --cached --name-only --diff-filter=ACM -z)
+[ "${#files[@]}" -eq 0 ] && exit 0
+exec bash scripts/check-secrets.sh "${files[@]}"
